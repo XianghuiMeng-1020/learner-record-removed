@@ -9,6 +9,7 @@ import pandas as pd
 from scipy.stats import spearmanr
 
 from lrr.paths import FRONTIER as OUT, PRIMARY  # noqa: E402
+from lrr.hx import event_counts as hx_event_counts  # noqa: E402
 from lrr.primary import load_oulad, load_kdd, load_hx  # noqa: E402
 from lrr.design import LOG_GRID, LOG110, quintile_pool  # noqa: E402
 
@@ -25,8 +26,7 @@ def b_rows(name, pack, loc):
         sub = pack["enr"].loc[pack["enr"]["course_id"] == loc]
         return sub["p"].to_numpy(), (sub["dropout"].to_numpy() == 1).astype(float)
     sub = pack["df"].loc[pack["df"]["course_id"] == loc]
-    nev = pd.to_numeric(sub["nevents"].replace({"": np.nan, "NA": np.nan}), errors="coerce")
-    use = ~((sub["viewed"] == "1").to_numpy() & ~np.isfinite(nev.to_numpy()))
+    _, use = hx_event_counts(sub["viewed"], sub["nevents"])
     d = sub.loc[use]
     return d["p"].to_numpy(), (d["certified"].to_numpy() == "0").astype(float)
 

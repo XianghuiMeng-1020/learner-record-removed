@@ -1,9 +1,9 @@
 PY ?= python
 export PYTHONPATH := src
 
-.PHONY: all data check-data primary summaries cells depth validation mechanism frontier hx-rules figures verify test clean-results
+.PHONY: all data check-data primary summaries cells depth validation mechanism frontier hx-rules figures reported verify test clean-results
 
-all: primary summaries cells depth validation mechanism frontier hx-rules figures verify
+all: primary summaries cells depth validation mechanism frontier hx-rules figures reported verify
 
 data:
 	$(PY) scripts/fetch_data.py
@@ -41,13 +41,16 @@ frontier:
 	$(PY) -m lrr.local_depth
 	$(PY) -m lrr.frontier
 
-# 7. HarvardX missing-activity rules A and B
+# 7. HarvardX Rule B grid (Rule A spot-checked against historical_rule_a)
 hx-rules:
 	$(PY) -m lrr.hx_rules
 
 figures:
 	$(PY) -m lrr.figures_depth
 	$(PY) -m lrr.figures_main
+
+reported:
+	$(PY) scripts/regenerate_reported_tables.py
 
 # Compare every generated table with the shipped reference tables
 verify:

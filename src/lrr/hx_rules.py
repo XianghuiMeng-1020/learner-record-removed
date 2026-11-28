@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""HarvardX Rule A (executed) versus Rule B (specified) focal and corrected grid.
+"""HarvardX Rule B supplementary grid, local courses, matching and influence validation.
 
-Writes only under results/supplement/hx_rule_b/.
+Rule A (historical implementation) is spot-checked against the frozen Rule A replicates in
+``reference/historical_rule_a``. Writes under ``results/supplement/hx_rule_b/``.
 """
 from __future__ import annotations
 
@@ -15,7 +16,7 @@ import pandas as pd
 from sklearn.linear_model import LogisticRegression
 
 from lrr.mechanism import seed_bank, seed_posthoc  # noqa: E402
-from lrr.paths import HX_FILE, PRIMARY, SUPPLEMENT  # noqa: E402
+from lrr.paths import HX_FILE, REFERENCE_RULE_A, SUPPLEMENT  # noqa: E402
 from lrr.design import (  # noqa: E402
     BASE,
     FRACTIONS,
@@ -232,7 +233,7 @@ def main():
     }
     print("POOLS", pools, flush=True)
     # Rule A spot check against frozen draw
-    frozen = pd.read_parquet(PRIMARY / "primary_replicates.parquet")
+    frozen = pd.read_parquet(REFERENCE_RULE_A / "primary" / "primary_replicates.parquet")
     cell = frozen[(frozen.dataset == "HX") & (frozen.finding == "B") & (frozen.scenario == "R2") & np.isclose(frozen.fraction, 0.2) & (frozen.replicate == 0)].iloc[0]
     removed0 = draws(pool_a, "R2", 0.2, n, n_rep=1)[0]
     est0 = fit_many(x_a, y, cohort_p, [removed0], n)[0]

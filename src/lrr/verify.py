@@ -1,6 +1,7 @@
 """Compare generated results with the shipped reference tables.
 
-Every file under ``reference/`` is matched with the file at the same relative path under
+Every file under ``reference/`` (``reference/historical_rule_a/`` when ``LRR_HX_RULE=A``,
+excluding that subfolder otherwise) is matched with the file at the same relative path under
 ``results/``. Numeric cells must agree to a relative tolerance of 1e-9 (absolute 1e-12);
 text cells, column names, and row order must match exactly.
 
@@ -15,7 +16,10 @@ import sys
 import numpy as np
 import pandas as pd
 
-from lrr.paths import REFERENCE, RESULTS
+from lrr.hx import RULE
+from lrr.paths import REFERENCE, REFERENCE_RULE_A, RESULTS
+
+REF_ROOT = REFERENCE if RULE == "B" else REFERENCE_RULE_A
 
 RTOL, ATOL = 1e-9, 1e-12
 
@@ -74,12 +78,13 @@ def check(ref_path, new_path) -> str | None:
 
 
 def main(groups: list[str]) -> int:
-    files = sorted(p for p in REFERENCE.rglob("*") if p.is_file() and p.suffix in {".csv", ".parquet", ".json"})
+    files = sorted(p for p in REF_ROOT.rglob("*") if p.is_file() and p.suffix in {".csv", ".parquet", ".json"}
+                   and (RULE == "A" or "historical_rule_a" not in p.parts))
     if groups:
-        files = [p for p in files if p.relative_to(REFERENCE).parts[0] in groups]
+        files = [p for p in files if p.relative_to(REF_ROOT).parts[0] in groups]
     failures = missing = 0
     for ref in files:
-        rel = ref.relative_to(REFERENCE)
+        rel = ref.relative_to(REF_ROOT)
         new = RESULTS / rel
         if not new.exists():
             print(f"MISSING   {rel}")

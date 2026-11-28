@@ -5,8 +5,8 @@ HX,B,baseline_slope,5,-0.7071067811865475,0.18169011381620942,descriptive_n5_not
 HX,B,unsuccessful_prevalence,5,0.35355339059327373,0.5594043441634877,descriptive_n5_not_a_general_predictor,
 HX,B,mean_activity,5,-0.35355339059327373,0.5594043441634877,descriptive_n5_not_a_general_predictor,
 HX,B,sd_activity,5,0.35355339059327373,0.5594043441634877,descriptive_n5_not_a_general_predictor,
-HX,B,median_person_removal_fraction,5,-0.7071067811865475,0.18169011381620942,descriptive_n5_not_a_general_predictor,
-HX,B,median_row_removal_fraction,5,-0.7071067811865475,0.18169011381620942,descriptive_n5_not_a_general_predictor,
+HX,B,median_person_removal_fraction,5,-0.35355339059327373,0.5594043441634877,descriptive_n5_not_a_general_predictor,
+HX,B,median_row_removal_fraction,5,-0.35355339059327373,0.5594043441634877,descriptive_n5_not_a_general_predictor,
 HX,B,median_activity_removal_fraction,5,,,descriptive_n5_not_a_general_predictor,
 HX,B,median_zero_removal_fraction,0,,,descriptive_n5_not_a_general_predictor,
 KDD,B,local_n,39,0.1105407808605321,0.5029059160553139,descriptive,1.0

@@ -1,0 +1,2 @@
+rule,baseline_slope,slope_rows,low_activity_pool,unsuccessful_pool,matching_supported_draws_R3_0.01,matching_median_abs_residual_exposure,validation_spearman_absolute,validation_sign_agreement
+B,-0.8820894953744267,273543,80409,296872,145,0.000387006006135743,0.9935601512530368,1.0

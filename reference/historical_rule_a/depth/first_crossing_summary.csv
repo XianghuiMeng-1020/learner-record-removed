@@ -1,0 +1,11 @@
+dataset,finding,n_paths,n_crossed_by_0.20,proportion_censored,median_fstar_among_crossers,design,note
+HX,A,100,0,1.0,,R4_nested_random_coarse_grid,Not a 1% grid. Structured scenarios are not nested and are excluded.
+HX,B,100,0,1.0,,R4_nested_random_coarse_grid,Not a 1% grid. Structured scenarios are not nested and are excluded.
+HX,HG,100,0,1.0,,R4_nested_random_coarse_grid,Not a 1% grid. Structured scenarios are not nested and are excluded.
+KDD,A,100,0,1.0,,R4_nested_random_coarse_grid,Not a 1% grid. Structured scenarios are not nested and are excluded.
+KDD,B,100,0,1.0,,R4_nested_random_coarse_grid,Not a 1% grid. Structured scenarios are not nested and are excluded.
+KDD,KR,100,5,0.95,0.2,R4_nested_random_coarse_grid,Not a 1% grid. Structured scenarios are not nested and are excluded.
+OULAD,A,100,0,1.0,,R4_nested_random_coarse_grid,Not a 1% grid. Structured scenarios are not nested and are excluded.
+OULAD,B,100,0,1.0,,R4_nested_random_coarse_grid,Not a 1% grid. Structured scenarios are not nested and are excluded.
+OULAD,F2,100,0,1.0,,R4_nested_random_coarse_grid,Not a 1% grid. Structured scenarios are not nested and are excluded.
+OULAD,F3,100,2,0.98,0.2,R4_nested_random_coarse_grid,Not a 1% grid. Structured scenarios are not nested and are excluded.

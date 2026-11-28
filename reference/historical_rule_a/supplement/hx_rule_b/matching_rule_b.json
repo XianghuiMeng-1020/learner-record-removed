@@ -1,0 +1,10 @@
+{
+  "n_structured": 400,
+  "n_bank": 2000,
+  "n_outside": 255,
+  "n_inside": 145,
+  "median_abs_residual_exposure": 0.000387006006135743,
+  "random20_min_operational_activity_share_B": 0.18643807642995242,
+  "low20_max_operational_activity_share_B": 0.0,
+  "low20_inside_random_activity_range": 0
+}

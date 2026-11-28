@@ -28,3 +28,4 @@ SUPPLEMENT = RESULTS / "supplement"
 FIGURES = RESULTS / "figures"
 
 REFERENCE = REPO / "reference"
+REFERENCE_RULE_A = REFERENCE / "historical_rule_a"

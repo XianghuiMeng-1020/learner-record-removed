@@ -8,6 +8,7 @@ import math
 import numpy as np
 import pandas as pd
 
+from lrr.hx import event_counts as hx_event_counts  # noqa: E402
 from lrr.primary import findings_for, load_hx, load_kdd, load_oulad, one_estimate  # noqa: E402
 from lrr.design import BASE, DS, LOG_GRID, N_BOOT, OUT, PROP_GRID, quintile_pool, seed_for, status_of  # noqa: E402
 
@@ -204,13 +205,11 @@ def local_estimates(name, pack, loc, removed):
     def hx_a(df):
         return np.nan if len(df) < 50 else float((df["viewed"] == "0").mean())
     def hx_b(df):
-        nev = pd.to_numeric(df["nevents"].replace({"": np.nan, "NA": np.nan}), errors="coerce")
-        use = ~((df["viewed"] == "1").to_numpy() & ~np.isfinite(nev.to_numpy()))
+        nev_all, use = hx_event_counts(df["viewed"], df["nevents"])
         d = df.loc[use]
         if len(d) < 50:
             return np.nan
-        nev2 = pd.to_numeric(d["nevents"].replace({"": np.nan, "NA": np.nan}), errors="coerce").to_numpy()
-        nev2 = np.where(d["viewed"].to_numpy() == "0", 0.0, nev2)
+        nev2 = nev_all[use]
         y = (d["certified"].to_numpy() == "0").astype(float)
         return sklearn_slope(np.log2(1 + nev2), y)
     return len(sub), len(post), hx_a(sub), hx_a(post), hx_b(sub), hx_b(post)

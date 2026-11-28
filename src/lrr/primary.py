@@ -26,6 +26,7 @@ from lrr.design import (  # noqa: E402
 )
 
 from lrr import oulad_build  # noqa: E402
+from lrr.hx import event_counts as hx_event_counts  # noqa: E402
 from lrr.paths import HX_FILE, RAW_KDD  # noqa: E402
 
 
@@ -139,17 +140,14 @@ def load_hx():
     code = {u: i for i, u in enumerate(users)}
     df["p"] = df["userid_DI"].map(code)
     viewed0 = (df["viewed"] == "0").to_numpy()
-    nev = pd.to_numeric(df["nevents"].replace({"": np.nan, "NA": np.nan}), errors="coerce").to_numpy()
-    use_b = ~((df["viewed"] == "1").to_numpy() & ~np.isfinite(nev))
-    nev_filled = nev.copy()
-    nev_filled[viewed0] = 0.0
+    nev_filled, use_b = hx_event_counts(df["viewed"], df["nevents"])
     cert0 = (df["certified"] == "0").to_numpy()
     gender = df["gender"].to_numpy()
     n = len(users)
     p = df["p"].to_numpy()
     nreg = np.bincount(p, minlength=n).astype(float)
     z = np.bincount(p, weights=viewed0, minlength=n).astype(float)
-    # activity for pool: mean nevents, blank->0 only if viewed 0; drop viewed1-blank courses
+    # activity for pool: person mean of the rule-adjusted counts; rows with viewed 1 and a blank count are dropped
     w = use_b.astype(float)
     nev_for_mean = np.where(use_b, np.nan_to_num(nev_filled, nan=0.0), 0.0)
     sum_act = np.bincount(p, weights=nev_for_mean * w, minlength=n).astype(float)

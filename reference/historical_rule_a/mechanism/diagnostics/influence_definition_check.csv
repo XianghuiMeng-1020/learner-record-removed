@@ -1,0 +1,4 @@
+dataset,max_abs_diff_vs_stored_influence_B,median_abs_diff,baseline_slope_refit,n_compared
+OULAD,0.0,0.0,-0.25540310619453693,24849
+KDD,0.0,0.0,-0.28614284497316866,79186
+HX,0.0,0.0,-0.8775800789572441,241765

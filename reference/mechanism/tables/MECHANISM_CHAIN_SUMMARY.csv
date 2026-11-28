@@ -2,10 +2,10 @@ dataset,finding,scenario,link,status,quantity,note
 OULAD,A,ALL,deleted rows and deleted zero rows -> engagement movement,deterministic,0.0,maximum absolute reconstruction error
 KDD,A,ALL,deleted rows and deleted zero rows -> engagement movement,deterministic,0.0,maximum absolute reconstruction error
 HX,A,ALL,deleted rows and deleted zero rows -> engagement movement,deterministic,0.0,maximum absolute reconstruction error
-HX,B,R1-R3,nominal fraction -> slope movement,descriptive,0.03411700130236617,out-of-sample R2
-HX,B,R1-R3,raw exposure -> slope movement,weak,0.1742641426338163,out-of-sample R2
-HX,B,R1-R3,finding-specific influence -> slope movement,strong,0.7389489611333371,out-of-sample R2
-HX,B,R1-R3,influence incremental to exposure,incremental,0.5675457205805383,OOS R2 of D minus OOS R2 of B
+HX,B,R1-R3,nominal fraction -> slope movement,descriptive,0.14001795888942414,out-of-sample R2
+HX,B,R1-R3,raw exposure -> slope movement,weak,0.35436920118164195,out-of-sample R2
+HX,B,R1-R3,finding-specific influence -> slope movement,strong,0.7107374723047328,out-of-sample R2
+HX,B,R1-R3,influence incremental to exposure,incremental,0.36505001304545637,OOS R2 of D minus OOS R2 of B
 KDD,B,R1-R3,nominal fraction -> slope movement,descriptive,0.15327827385463222,out-of-sample R2
 KDD,B,R1-R3,raw exposure -> slope movement,strong,0.9868221371456615,out-of-sample R2
 KDD,B,R1-R3,finding-specific influence -> slope movement,strong,0.9885349791775564,out-of-sample R2
@@ -13,7 +13,7 @@ KDD,B,R1-R3,influence incremental to exposure,no material increment,0.0022932307
 OULAD,B,R1-R3,nominal fraction -> slope movement,descriptive,0.1883386536319409,out-of-sample R2
 OULAD,B,R1-R3,raw exposure -> slope movement,strong,0.9375101675973018,out-of-sample R2
 OULAD,B,R1-R3,finding-specific influence -> slope movement,strong,0.9567377232573387,out-of-sample R2
-OULAD,B,R1-R3,influence incremental to exposure,incremental,0.022783286310679607,OOS R2 of D minus OOS R2 of B
+OULAD,B,R1-R3,influence incremental to exposure,incremental,0.022783286310679718,OOS R2 of D minus OOS R2 of B
 ,F2,,finding-specific influence,not identified,,no influence function is defined for this estimator; exposure and tolerance links still apply
 ,F3,,finding-specific influence,not identified,,no influence function is defined for this estimator; exposure and tolerance links still apply
 ,KR,,finding-specific influence,not identified,,no influence function is defined for this estimator; exposure and tolerance links still apply

@@ -14,6 +14,7 @@ from scipy.stats import spearmanr
 from sklearn.linear_model import LogisticRegression
 
 from lrr.paths import DEPTH as OUT, PRIMARY  # noqa: E402
+from lrr.hx import event_counts as hx_event_counts  # noqa: E402
 from lrr.primary import load_hx, load_kdd, load_oulad  # noqa: E402
 from lrr.design import (  # noqa: E402
     BASE,
@@ -108,10 +109,7 @@ def person_arrays(name, pack):
         df = pack["df"]
         p = df["p"].to_numpy()
         viewed0 = (df["viewed"] == "0").to_numpy()
-        nev = pd.to_numeric(df["nevents"].replace({"": np.nan, "NA": np.nan}), errors="coerce").to_numpy()
-        use_b = ~((df["viewed"] == "1").to_numpy() & ~np.isfinite(nev))
-        nev_filled = nev.copy()
-        nev_filled[viewed0] = 0.0
+        nev_filled, use_b = hx_event_counts(df["viewed"], df["nevents"])
         mass = np.where(use_b, np.nan_to_num(nev_filled, nan=0.0), 0.0)
         activity = bincount_sum(p, mass, n)
         unsuc_rows = bincount_sum(p, (df["certified"] == "0").astype(float), n)
@@ -475,9 +473,8 @@ def local_contexts(name, pack):
         df = pack["df"]
         for loc, sub in df.groupby("course_id", sort=True):
             viewed0 = (sub["viewed"] == "0").to_numpy()
-            nev = pd.to_numeric(sub["nevents"].replace({"": np.nan, "NA": np.nan}), errors="coerce").to_numpy()
-            use = ~((sub["viewed"] == "1").to_numpy() & ~np.isfinite(nev))
-            nev_f = np.where(viewed0, 0.0, np.nan_to_num(nev, nan=0.0))
+            nev_adj, use = hx_event_counts(sub["viewed"], sub["nevents"])
+            nev_f = np.nan_to_num(nev_adj, nan=0.0)
             d = sub.loc[use]
             nev_d = nev_f[use]
             contexts.append({
