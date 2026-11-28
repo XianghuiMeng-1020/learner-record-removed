@@ -1,0 +1,15 @@
+# raw data are never committed; see README for download links
+data/oulad
+data/kdd15
+data/harvardx
+data/*.zip
+
+# generated results
+results/
+
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+.DS_Store
