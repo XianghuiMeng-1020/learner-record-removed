@@ -1,0 +1,12 @@
+{
+  "n": 100,
+  "spearman_absolute": 0.9935601512530368,
+  "sign_agreement": 1.0,
+  "strata": {
+    "top1": 25,
+    "top5_not_top1": 20,
+    "top10_not_top5": 20,
+    "low": 20,
+    "middle": 15
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "pools": {
+    "rule_A_pool": 122624,
+    "rule_B_pool": 80409,
+    "intersection": 80409,
+    "union": 122624,
+    "jaccard": 0.6557362343423799,
+    "only_A": 42215,
+    "only_B": 0,
+    "zero_activity_persons_A": 122624,
+    "zero_activity_persons_B": 80409,
+    "unsuccessful_persons": 296872,
+    "baseline_A": -0.8775800789572441,
+    "baseline_B": -0.8820894953744267,
+    "slope_rows": 273543,
+    "slope_unsuccessful": 266979,
+    "influence_pool_A": 0.004526316450259548,
+    "influence_pool_B": 0.002753916279239302,
+    "engagement": 0.426839688607812
+  },
+  "spot": {
+    "frozen_estimate": -0.8759639575347307,
+    "fresh_rule_A_estimate": -0.8759639575347307,
+    "abs_diff": 0.0
+  }
+}

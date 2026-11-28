@@ -1,0 +1,4 @@
+dataset,n_validation_persons,spearman_onestep_vs_exact,max_abs_error,median_abs_error,spearman_abs_influence_A_B,n_persons_both_findings,baseline_slope,estimator_B,estimator_A
+OULAD,25,0.9998076738130112,8.564941958177387e-08,2.6218800502729586e-08,0.24254757876538638,24849,-0.25540310619453693,cluster_onestep_from_sklearn_lbfgs,exact_leave_one_person_prevalence
+KDD,25,0.9971045205125302,8.530914549139207e-09,2.143120645093179e-09,0.32986077033912536,79186,-0.28614284497316866,cluster_onestep_from_sklearn_lbfgs,exact_leave_one_person_prevalence
+HX,25,0.9792905871791397,2.5678617577230194e-07,2.8633118794696575e-09,-0.6191148233766356,241765,-0.8775800789572441,cluster_onestep_from_sklearn_lbfgs,exact_leave_one_person_prevalence
