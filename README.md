@@ -45,7 +45,7 @@ python scripts/fetch_data.py   # fetches OULAD, checks all three datasets (see D
 make all                       # all stages, figures, and a check against reference/
 ```
 
-`make verify` compares every generated table with `reference/`. Total runtime is about 50 minutes on a 12-core Apple-silicon laptop.
+`make verify` compares every generated table with `reference/` (85 primary reference files under Rule B). Total runtime is about 50 minutes on a 12-core Apple-silicon laptop.
 
 ## Research questions
 
@@ -90,14 +90,14 @@ Baselines (full data) and nominal 20 % deletion from the low-activity pool (medi
 ### Figures
 
 <p align="center">
-  <img src="assets/exposure-and-influence.png" width="760" alt="Exposure removed at 20 percent deletion and slope movement against signed slope influence removed">
+  <img src="assets/exposure-and-influence.png" width="760" alt="Shares of rows, activity, and zero-engagement rows removed at nominal 20 percent deletion">
 </p>
-<p align="center"><sub>Top: shares of rows, activity, and zero-engagement rows removed at nominal 20 % deletion. Bottom: slope movement tracks the signed slope influence removed; the low-activity draws sit in a region no random draw reaches.</sub></p>
+<p align="center"><sub>Shares of rows, activity, and zero-engagement rows removed at nominal 20 % low-activity deletion (Rule B for HarvardX).</sub></p>
 
 <p align="center">
-  <img src="assets/tolerance.png" width="760" alt="Median movement divided by the tolerance against position versus matched random deletion">
+  <img src="assets/tolerance.png" width="760" alt="Tolerance and random-relative position of structured deletions">
 </p>
-<p align="center"><sub>Median movement divided by its tolerance (horizontal line = 1) against the position of the structured deletion among matched random deletions.</sub></p>
+<p align="center"><sub>Median movement relative to the declared tolerance and to matched random deletion (Rule B for HarvardX).</sub></p>
 
 ## HarvardX event-count rule
 
